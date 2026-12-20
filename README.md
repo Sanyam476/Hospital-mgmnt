@@ -68,6 +68,45 @@ npm run dev      # starts on http://localhost:5173
 
 The frontend dev server proxies `/api` requests to `http://localhost:5000`, so both must be running together.
 
+## Deployment (Vercel + MongoDB Atlas)
+
+The Vercel deployment serves the frontend. The Express API must also run on a Node.js host (for example, Render); setting only Vercel up does not start `backend/server.js`.
+
+### 1. Configure MongoDB Atlas
+
+1. Create an Atlas database user with read/write access to the application database.
+2. In Atlas Network Access, allow connections from your backend host. Use that host's outbound IP ranges when available; avoid leaving `0.0.0.0/0` enabled in production.
+3. Copy the Atlas connection string and replace its username, password, and database name. Keep it private.
+
+### 2. Deploy the backend
+
+For a Render Web Service, select this repository and set:
+
+- Root Directory: `backend`
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Health Check Path: `/api/health`
+
+Set these environment variables in the backend host's dashboard (do not commit them):
+
+- `NODE_ENV=production`
+- `MONGO_URI=<private Atlas connection string>`
+- `JWT_SECRET=<long, random, private value>`
+- `JWT_EXPIRE=7d`
+- `CLIENT_URL=<Vercel deployment origin, e.g. https://your-app.vercel.app>`
+
+The API waits for MongoDB before listening, and `/api/health` returns an error status if MongoDB is disconnected.
+
+### 3. Deploy the frontend to Vercel
+
+Set the Vercel project Root Directory to `frontend`. Use `npm run build` as the build command and `dist` as the output directory. Add this environment variable in Vercel Project Settings → Environment Variables:
+
+- `VITE_API_URL=<deployed backend origin>/api` (for example, `https://your-api.onrender.com/api`)
+
+Apply it to the environments you use, then redeploy so Vite includes the value in the frontend build. The project includes `frontend/vercel.json` to route frontend paths back to the React app.
+
+Check `https://your-api-host/api/health` before testing the Vercel app. It should report that both the API and database are running. Never put MongoDB credentials or `JWT_SECRET` in Vercel frontend variables; variables beginning with `VITE_` are public in the browser bundle.
+
 ### Demo Login Credentials (after running `npm run seed`)
 
 | Role | Email | Password |
