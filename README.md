@@ -58,6 +58,8 @@ npm run seed     # populates demo data & accounts for all 8 roles
 npm run dev      # starts on http://localhost:5000
 ```
 
+`npm run seed` clears existing collections before repopulating them; do not run it against a database containing data you want to keep. To add only missing demo accounts to Atlas without clearing or overwriting records, set `MONGO_URI` to the exact Atlas database used by Render, then run `npm run seed:demo-accounts` from the `backend` directory. This safe command refuses non-Atlas hosts and reports the database name it connected to.
+
 ### 2. Frontend
 
 ```bash

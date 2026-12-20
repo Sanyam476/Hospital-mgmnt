@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "seed": "node utils/seed.js"
+    "seed": "node utils/seed.js",
+    "seed:demo-accounts": "node utils/seedDemoAccounts.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
