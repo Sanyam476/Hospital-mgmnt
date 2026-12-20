@@ -9,6 +9,7 @@ import Modal from '@/components/ui/Modal';
 import Badge from '@/components/ui/Badge';
 import { Input, FormField, Select } from '@/components/ui/Input';
 import DataTable from '@/components/common/DataTable';
+import { formatCurrency } from '@/lib/utils';
 
 export default function PharmacistInventoryPage() {
   usePageTitle('Inventory');
@@ -80,7 +81,7 @@ export default function PharmacistInventoryPage() {
               { key: 'name', label: 'Name' },
               { key: 'category', label: 'Category', render: (m) => m.category || '—' },
               { key: 'stock', label: 'Stock', render: (m) => <span className={m.stockQuantity <= m.reorderLevel ? 'text-critical font-semibold' : ''}>{m.stockQuantity}</span> },
-              { key: 'price', label: 'Unit Price', render: (m) => `৳${m.unitPrice}` },
+              { key: 'price', label: 'Unit Price', render: (m) => formatCurrency(m.unitPrice) },
               { key: 'status', label: 'Status', render: (m) => <Badge variant={m.stockQuantity <= m.reorderLevel ? 'critical' : 'stable'}>{m.stockQuantity <= m.reorderLevel ? 'Low Stock' : 'In Stock'}</Badge> },
               { key: 'actions', label: '', render: (m) => <Button size="sm" variant="outline" onClick={() => setRestockTarget(m)}>Restock</Button> },
             ]}
@@ -110,7 +111,7 @@ export default function PharmacistInventoryPage() {
             <FormField label="Initial stock">
               <Input type="number" required value={form.stockQuantity} onChange={(e) => setForm({ ...form, stockQuantity: e.target.value })} />
             </FormField>
-            <FormField label="Unit price (৳)">
+            <FormField label="Unit price (₹)">
               <Input type="number" required value={form.unitPrice} onChange={(e) => setForm({ ...form, unitPrice: e.target.value })} />
             </FormField>
             <FormField label="Reorder level">

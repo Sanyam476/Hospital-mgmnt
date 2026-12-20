@@ -53,10 +53,23 @@ const invoiceSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    manualAdjustment: {
+      type: Number,
+      default: 0,
+    },
     totalAmount: {
       type: Number,
       required: true,
       default: 0,
+    },
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
+    deletedAt: Date,
+    deletedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
     },
     amountPaid: {
       type: Number,

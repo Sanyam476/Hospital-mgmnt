@@ -41,7 +41,7 @@ const seed = async () => {
 
   console.log('Creating doctors...');
   const doctorUser1 = await User.create({
-    name: 'Dr. Sarah Ahmed',
+    name: 'Sanyam',
     email: 'doctor@hms.com',
     password: 'Doctor@123',
     role: ROLES.DOCTOR,
@@ -53,8 +53,8 @@ const seed = async () => {
     department: cardiology._id,
     specialization: 'Cardiologist',
     licenseNumber: 'LIC-1001',
-    consultationFee: 1000,
-    yearsOfExperience: 8,
+    consultationFee: 10000,
+    yearsOfExperience: 1,
     availability: [
       { day: 'monday', startTime: '09:00', endTime: '15:00' },
       { day: 'wednesday', startTime: '09:00', endTime: '15:00' },
@@ -65,15 +65,15 @@ const seed = async () => {
   await doctorUser1.save();
 
   console.log('Creating nurse, receptionist, pharmacist, lab tech, accountant...');
-  await User.create({ name: 'Nurse Fatima', email: 'nurse@hms.com', password: 'Nurse@123', role: ROLES.NURSE });
+  await User.create({ name: 'Nurse Vineet', email: 'nurse@hms.com', password: 'Nurse@123', role: ROLES.NURSE });
   await User.create({ name: 'Reception Desk', email: 'reception@hms.com', password: 'Reception@123', role: ROLES.RECEPTIONIST });
-  await User.create({ name: 'Pharmacist Karim', email: 'pharmacist@hms.com', password: 'Pharma@123', role: ROLES.PHARMACIST });
-  await User.create({ name: 'Lab Tech Rina', email: 'labtech@hms.com', password: 'LabTech@123', role: ROLES.LAB_TECHNICIAN });
-  await User.create({ name: 'Accountant Jamal', email: 'accountant@hms.com', password: 'Account@123', role: ROLES.ACCOUNTANT });
+  await User.create({ name: 'Pharmacist Tushar', email: 'pharmacist@hms.com', password: 'Pharma@123', role: ROLES.PHARMACIST });
+  await User.create({ name: 'Lab Tech Pranjal', email: 'labtech@hms.com', password: 'LabTech@123', role: ROLES.LAB_TECHNICIAN });
+  await User.create({ name: 'Accountant Srinjoy', email: 'accountant@hms.com', password: 'Account@123', role: ROLES.ACCOUNTANT });
 
   console.log('Creating patient...');
   const patientUser = await User.create({
-    name: 'John Patient',
+    name: 'Patient Devansh',
     email: 'patient@hms.com',
     password: 'Patient@123',
     role: ROLES.PATIENT,

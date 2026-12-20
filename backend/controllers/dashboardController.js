@@ -4,6 +4,7 @@ const Patient = require('../models/Patient');
 const Doctor = require('../models/Doctor');
 const Appointment = require('../models/Appointment');
 const Invoice = require('../models/Invoice');
+const BillingMetrics = require('../models/BillingMetrics');
 const Bed = require('../models/Bed');
 const Medicine = require('../models/Medicine');
 const LabTest = require('../models/LabTest');
@@ -29,9 +30,16 @@ const getAdminDashboard = asyncHandler(async (req, res) => {
   const beds = await Bed.find();
   const occupiedBeds = beds.filter((b) => b.status === BED_STATUS.OCCUPIED).length;
 
-  const invoices = await Invoice.find();
-  const totalRevenue = invoices.reduce((sum, inv) => sum + inv.amountPaid, 0);
-  const outstandingRevenue = invoices.reduce((sum, inv) => sum + (inv.totalAmount - inv.amountPaid), 0);
+  const [invoices, billingMetrics] = await Promise.all([
+    Invoice.find({ isDeleted: { $ne: true } }),
+    BillingMetrics.findById('billing-summary'),
+  ]);
+  const totalRevenue = billingMetrics
+    ? billingMetrics.totalRevenue
+    : invoices.reduce((sum, inv) => sum + inv.amountPaid, 0);
+  const outstandingRevenue = billingMetrics
+    ? billingMetrics.totalOutstanding
+    : invoices.reduce((sum, inv) => sum + (inv.totalAmount - inv.amountPaid), 0);
 
   const lowStockMedicines = (await Medicine.find({ isActive: true })).filter(
     (m) => m.stockQuantity <= m.reorderLevel

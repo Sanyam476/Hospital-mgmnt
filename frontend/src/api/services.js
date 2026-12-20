@@ -105,8 +105,11 @@ export const billingApi = {
   create: (data) => api.post('/billing', data),
   getAll: (params) => api.get('/billing', { params }),
   getById: (id) => api.get(`/billing/${id}`),
+  update: (id, data) => api.put(`/billing/${id}`, data),
+  remove: (id) => api.delete(`/billing/${id}`),
   recordPayment: (id, data) => api.post(`/billing/${id}/pay`, data),
   getSummary: () => api.get('/billing/stats/summary'),
+  updateSummary: (data) => api.put('/billing/stats/summary', data),
 };
 
 // ---------- Dashboard ----------

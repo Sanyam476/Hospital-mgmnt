@@ -6,6 +6,7 @@ import { usePageTitle } from '@/context/PageTitleContext';
 import StatCard from '@/components/common/StatCard';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { PageLoader } from '@/components/common/Loading';
+import { formatCurrency } from '@/lib/utils';
 
 const STATUS_COLORS = {
   pending: '#D9A404',
@@ -57,10 +58,10 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <StatCard
           label="Revenue Collected"
-          value={`৳${data.totalRevenue.toLocaleString()}`}
+          value={formatCurrency(data.totalRevenue)}
           icon={Wallet}
           tone="stable"
-          sub={`৳${data.outstandingRevenue.toLocaleString()} outstanding`}
+          sub={`${formatCurrency(data.outstandingRevenue)} outstanding`}
         />
         <StatCard label="Low Stock Medicines" value={data.lowStockMedicines} icon={PillIcon} tone="critical" />
         <StatCard label="Pending Lab Tests" value={data.pendingLabTests} icon={FlaskConical} tone="brand" />

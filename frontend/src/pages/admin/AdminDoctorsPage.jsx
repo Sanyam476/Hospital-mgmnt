@@ -5,6 +5,7 @@ import { usePageTitle } from '@/context/PageTitleContext';
 import { Card, CardContent } from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import { EmptyState, PageLoader } from '@/components/common/Loading';
+import { formatCurrency } from '@/lib/utils';
 
 export default function AdminDoctorsPage() {
   usePageTitle('Doctors');
@@ -38,7 +39,7 @@ export default function AdminDoctorsPage() {
               </Badge>
             </div>
             <div className="mt-3 text-sm text-ink/60 space-y-1">
-              <p>Fee: ৳{doc.consultationFee}</p>
+              <p>Fee: {formatCurrency(doc.consultationFee)}</p>
               <p>{doc.yearsOfExperience} years experience</p>
             </div>
           </CardContent>

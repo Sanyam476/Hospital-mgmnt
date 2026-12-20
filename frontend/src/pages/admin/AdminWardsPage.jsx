@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button';
 import Modal from '@/components/ui/Modal';
 import { Input, FormField, Select } from '@/components/ui/Input';
 import { EmptyState, PageLoader } from '@/components/common/Loading';
+import { formatCurrency } from '@/lib/utils';
 
 export default function AdminWardsPage() {
   usePageTitle('Wards & Beds');
@@ -69,7 +70,7 @@ export default function AdminWardsPage() {
                     />
                   </div>
                 </div>
-                <p className="mt-3 text-sm text-ink/60">৳{w.chargePerDay}/day</p>
+                <p className="mt-3 text-sm text-ink/60">{formatCurrency(w.chargePerDay)}/day</p>
               </CardContent>
             </Card>
           ))}
@@ -91,7 +92,7 @@ export default function AdminWardsPage() {
               <Input value={form.floor} onChange={(e) => setForm({ ...form, floor: e.target.value })} />
             </FormField>
           </div>
-          <FormField label="Charge per day (৳)">
+          <FormField label="Charge per day (₹)">
             <Input type="number" value={form.chargePerDay} onChange={(e) => setForm({ ...form, chargePerDay: e.target.value })} />
           </FormField>
           <Button type="submit" className="w-full" loading={saving}>Create Ward</Button>

@@ -7,6 +7,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { PageLoader, EmptyState } from '@/components/common/Loading';
 import Badge from '@/components/ui/Badge';
 import { format } from 'date-fns';
+import { formatCurrency } from '@/lib/utils';
 
 export default function PatientDashboard() {
   usePageTitle('My Dashboard');
@@ -19,7 +20,7 @@ export default function PatientDashboard() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <StatCard label="Upcoming Appointments" value={data.upcomingAppointments.length} icon={CalendarDays} tone="brand" />
-        <StatCard label="Outstanding Balance" value={`৳${data.totalOutstanding.toLocaleString()}`} icon={Receipt} tone={data.totalOutstanding > 0 ? 'critical' : 'stable'} sub={`${data.unpaidInvoicesCount} unpaid invoice(s)`} />
+        <StatCard label="Outstanding Balance" value={formatCurrency(data.totalOutstanding)} icon={Receipt} tone={data.totalOutstanding > 0 ? 'critical' : 'stable'} sub={`${data.unpaidInvoicesCount} unpaid invoice(s)`} />
       </div>
 
       <Card>

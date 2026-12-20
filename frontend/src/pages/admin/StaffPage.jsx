@@ -80,7 +80,13 @@ export default function StaffPage() {
             data={users}
             emptyTitle="No staff members"
             columns={[
-              { key: 'name', label: 'Name' },
+              {
+                key: 'name',
+                label: 'Name',
+                render: (r) => r.role === 'doctor' && !/^Dr\.\s/i.test(r.name)
+                  ? `Dr. ${r.name}`
+                  : r.name,
+              },
               { key: 'email', label: 'Email' },
               { key: 'role', label: 'Role', render: (r) => <Badge status={r.role} variant="brand">{r.role.replace('_', ' ')}</Badge> },
               { key: 'phone', label: 'Phone', render: (r) => r.phone || '—' },

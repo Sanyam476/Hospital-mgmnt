@@ -10,6 +10,7 @@ import Badge from '@/components/ui/Badge';
 import { Input, Select, FormField } from '@/components/ui/Input';
 import DataTable from '@/components/common/DataTable';
 import { format } from 'date-fns';
+import { formatCurrency } from '@/lib/utils';
 
 const emptyItem = { description: '', category: 'consultation', quantity: 1, unitPrice: '' };
 
@@ -84,8 +85,8 @@ export default function AccountantInvoicesPage() {
             columns={[
               { key: 'invoiceNumber', label: 'Invoice #', render: (i) => <span className="font-mono text-xs">{i.invoiceNumber}</span> },
               { key: 'patient', label: 'Patient', render: (i) => i.patient?.user?.name },
-              { key: 'total', label: 'Total', render: (i) => `৳${i.totalAmount.toLocaleString()}` },
-              { key: 'balance', label: 'Balance', render: (i) => `৳${(i.totalAmount - i.amountPaid).toLocaleString()}` },
+              { key: 'total', label: 'Total', render: (i) => formatCurrency(i.totalAmount) },
+              { key: 'balance', label: 'Balance', render: (i) => formatCurrency(i.totalAmount - i.amountPaid) },
               { key: 'status', label: 'Status', render: (i) => <Badge status={i.paymentStatus} /> },
               { key: 'date', label: 'Date', render: (i) => format(new Date(i.createdAt), 'MMM d, yyyy') },
               { key: 'actions', label: '', render: (i) => (
@@ -123,10 +124,10 @@ export default function AccountantInvoicesPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <FormField label="Discount (৳)">
+            <FormField label="Discount (₹)">
               <Input type="number" value={form.discount} onChange={(e) => setForm({ ...form, discount: Number(e.target.value) })} />
             </FormField>
-            <FormField label="Tax (৳)">
+            <FormField label="Tax (₹)">
               <Input type="number" value={form.tax} onChange={(e) => setForm({ ...form, tax: Number(e.target.value) })} />
             </FormField>
           </div>
@@ -137,7 +138,7 @@ export default function AccountantInvoicesPage() {
 
       <Modal open={!!payModal} onClose={() => setPayModal(null)} title={`Record Payment — ${payModal?.invoiceNumber}`}>
         <form onSubmit={submitPayment} className="space-y-4">
-          <FormField label="Amount (৳)">
+          <FormField label="Amount (₹)">
             <Input type="number" required value={payForm.amount} onChange={(e) => setPayForm({ ...payForm, amount: Number(e.target.value) })} />
           </FormField>
           <FormField label="Payment method">
